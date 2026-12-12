@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/tool-library-bench/v3/query.schema.json",
+  "title": "ToolLibrary-Bench v3 query",
+  "type": "object",
+  "required": ["id", "text", "group", "expected_tools", "family_id", "domain", "is_unseen",
+               "exact_compatible_tools", "tq", "split"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^QF[0-9]{3}-(N|V|H|P|PH)$"},
+    "text": {"type": "string", "description": "任务描述（用户查询）"},
+    "group": {
+      "type": "string",
+      "enum": ["normal", "normal_variant", "hard_overlap", "paraphrase", "paraphrase_hint"],
+      "description": "normal 基础；normal_variant 改写；hard_overlap 功能重叠歧义；paraphrase 去模板化（主指标不计）；paraphrase_hint 改写保留线索"
+    },
+    "expected_tools": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "string"},
+      "description": "同族 3 个变体（含 overlap/under_specified 与 param），召回判定口径"
+    },
+    "exact_compatible_tools": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "仅 atomic 标准接口，用于标签粒度实验"
+    },
+    "family_id": {"type": "string", "pattern": "^F[0-9]{3}$"},
+    "domain": {"type": "string"},
+    "is_unseen": {"type": "boolean"},
+    "tq": {"type": "number", "description": "查询时刻（Unix 秒，UTC），严格前向过滤的基准"},
+    "split": {"type": "string", "enum": ["train", "test"]}
+  }
+}

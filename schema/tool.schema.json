@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/tool-library-bench/v3/tool.schema.json",
+  "title": "ToolLibrary-Bench v3 tool",
+  "type": "object",
+  "required": ["id", "name", "domain", "family_id", "family_name", "variant_type", "description",
+               "tags", "input_schema", "output_schema", "constraints", "resource", "version",
+               "is_unseen", "pseudo_history", "split", "logs"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^F[0-9]{3}-(atomic|overlap|param|under_specified|trap)$"},
+    "name": {"type": "string", "description": "工具中文名；陷阱工具在名称中适度堆砌族名以抬高静态相似度"},
+    "domain": {"type": "string", "description": "12 个业务域之一，如“电力负荷”"},
+    "family_id": {"type": "string", "pattern": "^F[0-9]{3}$", "description": "功能族编号，60 族"},
+    "family_name": {"type": "string", "description": "功能族中文名，如“台区负荷预测”"},
+    "variant_type": {
+      "type": "string",
+      "enum": ["atomic", "overlap", "param", "under_specified", "trap"],
+      "description": "atomic 标准实现；overlap 同义改写+不同接口；param 参数化实现；under_specified 描述去族名；trap 陷阱工具"
+    },
+    "description": {"type": "string", "description": "工具自然语言描述，静态检索输入"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "input_schema": {
+      "type": "object",
+      "required": ["required", "format"],
+      "properties": {
+        "required": {"type": "array", "items": {"type": "string"}},
+        "format": {"type": "string"},
+        "interface": {"type": "string"}
+      }
+    },
+    "output_schema": {
+      "type": "object",
+      "required": ["fields", "format"],
+      "properties": {
+        "fields": {"type": "array", "items": {"type": "string"}},
+        "format": {"type": "string"}
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "exclusion": {"type": "string"},
+        "max_concurrency": {"type": "integer"},
+        "auth_scope": {"type": "string"}
+      }
+    },
+    "resource": {
+      "type": "object",
+      "required": ["avg_memory_mb", "avg_latency_ms", "requires_gpu", "requires_db", "requires_api", "p99_latency_ms"],
+      "properties": {
+        "avg_memory_mb": {"type": "integer"},
+        "avg_latency_ms": {"type": "integer"},
+        "requires_gpu": {"type": "boolean"},
+        "requires_db": {"type": "boolean"},
+        "requires_api": {"type": "boolean"},
+        "p99_latency_ms": {"type": "number", "description": "单工具 p99 时延，作为式(1) 中 T_max"}
+      }
+    },
+    "version": {"type": "string"},
+    "is_unseen": {"type": "boolean", "description": "属于 6 个未见族时为 true（仅冷启动场景）"},
+    "pseudo_history": {
+      "type": "object",
+      "description": "工具侧画像参数；日志轨迹由其抽样生成，不是真实观测",
+      "properties": {
+        "n_logs": {"type": "integer"},
+        "accuracy": {"type": "number", "minimum": 0, "maximum": 1},
+        "block_rate": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "split": {"type": "string", "enum": ["train", "test"], "description": "按功能族切分，族内一致"},
+    "is_trap": {"type": "boolean", "description": "仅陷阱工具出现"},
+    "true_quality": {"type": "number", "description": "仅陷阱工具：真实质量参数"},
+    "early_sr": {"type": "number", "description": "仅陷阱工具：早期成功率"},
+    "recent_sr": {"type": "number", "description": "仅陷阱工具：近期成功率"},
+    "lat_growth": {"type": "number", "description": "仅陷阱工具：近期时延增长系数"},
+    "logs": {
+      "type": "array",
+      "description": "该工具的调用日志（无历史工具为空数组）",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "success", "latency_ms", "concurrency", "accuracy"],
+        "properties": {
+          "timestamp": {"type": "number", "description": "Unix 秒，UTC"},
+          "success": {"type": "boolean"},
+          "latency_ms": {"type": "number"},
+          "concurrency": {"type": "integer", "description": "≥8 时该次调用判为阻塞"},
+          "accuracy": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    }
+  }
+}

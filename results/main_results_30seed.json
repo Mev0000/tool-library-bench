@@ -1,0 +1,50 @@
+{
+  "by_role": {
+    "trap": {
+      "m1_static": 0.65,
+      "m3_fixed": 0.9408,
+      "full_fusion": 0.9733
+    },
+    "under": {
+      "m1_static": 1.0,
+      "m3_fixed": 0.9958,
+      "full_fusion": 1.0
+    },
+    "normal": {
+      "m1_static": 1.0,
+      "m3_fixed": 0.9954,
+      "full_fusion": 0.9983
+    }
+  },
+  "contrasts": {
+    "融合−静态": {
+      "mean": 0.1072,
+      "ci": [
+        0.0999,
+        0.1147
+      ]
+    },
+    "融合−固定": {
+      "mean": 0.0132,
+      "ci": [
+        0.0079,
+        0.0186
+      ]
+    }
+  },
+  "test_set": {
+    "recall1": {
+      "m1_static": 0.9,
+      "m3_fixed": 0.9892,
+      "full_fusion": 0.9967
+    },
+    "fusion_minus_static": {
+      "mean": 0.0967,
+      "ci": [
+        0.085,
+        0.1087
+      ]
+    },
+    "n_test_queries": 80
+  }
+}

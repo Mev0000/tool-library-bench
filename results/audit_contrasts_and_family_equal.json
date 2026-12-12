@@ -1,0 +1,54 @@
+{
+  "n_main": 240,
+  "overall_query_equal": {
+    "m1_static": 0.8833,
+    "m3_fixed": 0.9774,
+    "full_fusion": 0.9906
+  },
+  "overall_family_equal": {
+    "m1_static": 0.8833,
+    "m3_fixed": 0.9774,
+    "full_fusion": 0.9906
+  },
+  "n_family": 60,
+  "family_equal_diff": {
+    "fusion-minus-static": 0.1073,
+    "fusion-minus-fixed": 0.0132
+  },
+  "fusion-static": {
+    "mean": 0.1072,
+    "ci95": [
+      0.0999,
+      0.1147
+    ],
+    "bonferroni": [
+      0.0983,
+      0.1162
+    ]
+  },
+  "fusion-fixed": {
+    "mean": 0.0132,
+    "ci95": [
+      0.0079,
+      0.0186
+    ],
+    "bonferroni": [
+      0.0068,
+      0.0201
+    ]
+  },
+  "seed42": {
+    "m1_static": 0.8833,
+    "m3_fixed": 0.9792,
+    "full_fusion": 0.9958
+  },
+  "test_set": {
+    "n": 80,
+    "recall1": {
+      "m1_static": 0.9,
+      "m3_fixed": 0.9892,
+      "full_fusion": 0.9967
+    },
+    "diff": 0.0967
+  }
+}

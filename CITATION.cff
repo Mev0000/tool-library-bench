@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use ToolLibrary-Bench v3, please cite the dataset and the accompanying paper."
+type: dataset
+title: "ToolLibrary-Bench v3: A Deterministic Synthetic Benchmark for Tool Candidate Ranking"
+version: 3.0.0
+date-released: 2026-12-12
+license: CC-BY-4.0
+url: "https://github.com/<your-org>/tool-library-bench"
+repository-code: "https://github.com/<your-org>/tool-library-bench"
+keywords:
+  - tool retrieval
+  - tool candidate ranking
+  - LLM agents
+  - execution history
+  - benchmark
+  - synthetic data
+authors:
+  - family-names: Zhao
+    given-names: Yiwei
+    affiliation: "State Key Laboratory, Nanjing University"
+  - family-names: Liu
+    given-names: Feng
+    affiliation: "State Key Laboratory, Nanjing University"
+preferred-citation:
+  type: article
+  title: "Tool candidate ranking by fusing synthetic execution history with static retrieval"
+  authors:
+    - family-names: Zhao
+      given-names: Yiwei
+    - family-names: Liu
+      given-names: Feng
+  year: 2026
+  journal: "Manuscript (under review)"

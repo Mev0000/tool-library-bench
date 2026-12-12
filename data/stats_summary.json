@@ -1,0 +1,76 @@
+{
+  "n_tools": 200,
+  "n_labeled_tools": 180,
+  "n_trap_tools": 20,
+  "n_under_specified_tools": 20,
+  "n_tools_with_history": 128,
+  "n_tools_cold_start": 72,
+  "n_domains": 12,
+  "n_families": 60,
+  "n_families_train": 40,
+  "n_families_test": 20,
+  "n_unseen_families": 6,
+  "n_queries": 300,
+  "n_queries_main": 240,
+  "n_queries_test": 100,
+  "n_queries_test_main": 80,
+  "n_extension_tools": 2000,
+  "n_logs": 6400,
+  "logs_per_hot_tool": [
+    50
+  ],
+  "log_success_rate": 0.6734,
+  "log_accuracy_mean": 0.6028,
+  "log_latency_ms_mean": 3196.1,
+  "log_latency_ms_p50": 2940.5,
+  "log_latency_ms_p95": 7586.9,
+  "log_block_ratio_concurrency_ge_8": 0.3756,
+  "variant_counts": {
+    "atomic": 60,
+    "under_specified": 20,
+    "param": 60,
+    "overlap": 40,
+    "trap": 20
+  },
+  "domain_counts": {
+    "电力负荷": 16,
+    "电费营销": 17,
+    "设备资产": 17,
+    "气象环境": 16,
+    "地理网格": 16,
+    "客户服务": 16,
+    "文本文档": 17,
+    "图像视频": 17,
+    "时序信号": 15,
+    "调度优化": 17,
+    "安全合规": 18,
+    "知识检索": 18
+  },
+  "query_group_counts": {
+    "normal": 60,
+    "normal_variant": 60,
+    "hard_overlap": 60,
+    "paraphrase": 60,
+    "paraphrase_hint": 60
+  },
+  "query_split_counts": {
+    "train": 200,
+    "test": 100
+  },
+  "expected_tools_per_query": [
+    3
+  ],
+  "tool_description_chars_mean": 88.1,
+  "query_text_chars_mean": 49.2,
+  "trap_early_sr": [
+    0.9
+  ],
+  "trap_recent_sr": [
+    0.1
+  ],
+  "trap_true_quality": [
+    0.2
+  ],
+  "time_start": "2026-11-02",
+  "time_end": "2026-12-02"
+}

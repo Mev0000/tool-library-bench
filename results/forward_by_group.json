@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "script": "exp/tool_library_v3_forward.py",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ]
+  },
+  "by_group_recall1": {
+    "hard_overlap": {
+      "m1_static": 0.8833,
+      "m3_fixed": 0.9944,
+      "full_fusion": 1.0
+    },
+    "normal": {
+      "m1_static": 0.8833,
+      "m3_fixed": 0.9744,
+      "full_fusion": 1.0
+    },
+    "normal_variant": {
+      "m1_static": 0.9833,
+      "m3_fixed": 0.9833,
+      "full_fusion": 1.0
+    },
+    "paraphrase": {
+      "m1_static": 0.0167,
+      "m3_fixed": 0.0422,
+      "full_fusion": 0.0167
+    },
+    "paraphrase_hint": {
+      "m1_static": 1.0,
+      "m3_fixed": 0.985,
+      "full_fusion": 0.9833
+    }
+  }
+}

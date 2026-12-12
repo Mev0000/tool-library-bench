@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/tool-library-bench/v3/log.schema.json",
+  "title": "ToolLibrary-Bench v3 execution log record",
+  "type": "object",
+  "required": ["timestamp", "success", "latency_ms", "concurrency", "accuracy"],
+  "additionalProperties": false,
+  "properties": {
+    "timestamp": {
+      "type": "number",
+      "description": "调用时刻，Unix 秒（UTC）。严格前向评估按 t_l < t_q 过滤可见日志。"
+    },
+    "success": {
+      "type": "boolean",
+      "description": "该次调用是否成功返回（由 accuracy 参数抽样得到）"
+    },
+    "latency_ms": {
+      "type": "number",
+      "description": "端到端时延（毫秒），围绕工具 avg_latency_ms 波动；陷阱工具近期按 lat_growth 增长"
+    },
+    "concurrency": {
+      "type": "integer",
+      "description": "并发数；≥8（θ_block）时该次调用计为阻塞"
+    },
+    "accuracy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "该次调用的结果准确率反馈量"
+    }
+  }
+}
