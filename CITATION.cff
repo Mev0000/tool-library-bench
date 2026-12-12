@@ -5,8 +5,8 @@ title: "ToolLibrary-Bench v3: A Deterministic Synthetic Benchmark for Tool Candi
 version: 3.0.0
 date-released: 2026-12-12
 license: CC-BY-4.0
-url: "https://github.com/<your-org>/tool-library-bench"
-repository-code: "https://github.com/<your-org>/tool-library-bench"
+url: "https://github.com/Mev0000/tool-library-bench"
+repository-code: "https://github.com/Mev0000/tool-library-bench"
 keywords:
   - tool retrieval
   - tool candidate ranking
