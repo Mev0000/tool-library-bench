@@ -118,6 +118,10 @@ python scripts/run_supplementary_multiseed.py
 | Label granularity: family / exact | 0.9906 / 0.1269 |
 | Static retriever: BGE-M3 / TF-IDF | 0.9708 / 0.8833 |
 | Ablation: w/o exploration / w/o dynamic score | 0.9582 / 0.9792 |
+| BGE-M3 static + fusion | 0.9876 (gain +0.0168, 95% CI [0.0126, 0.0210]) |
+| Memory proxy R<θR vs R≥θR | 0.9519 vs 0.9906 (36.8% cold tools lose exploration) |
+| τ = 12/72/168/336/720 h | 0.9344 / 0.9843 / 0.9906 / 0.9901 / 0.9879 |
+| Family-cluster CI: −static / −fixed | [0.0486, 0.1750] / [0.0021, 0.0254] |
 
 Full records: [`results/`](results/). Reproduction details: [`docs/reproduce.md`](docs/reproduce.md).
 
