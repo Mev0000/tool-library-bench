@@ -9,6 +9,8 @@ too thin to match lexically (**under-specified tools**).
 The dataset accompanies the paper *Tool candidate ranking by fusing synthetic execution history
 with static retrieval* and is released so that every number in the paper can be recomputed.
 
+**Repository:** <https://github.com/Mev0000/tool-library-bench>　**Version:** v3.0.0
+
 > **Scope.** Everything here is synthetic: no real vendor catalog, no real production traces, no
 > third-party data. See [`docs/provenance.md`](docs/provenance.md) and the limitations in §7.
 
