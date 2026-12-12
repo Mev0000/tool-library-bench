@@ -1,0 +1,19 @@
+{
+  "n_families": 60,
+  "n_queries": 240,
+  "n_seeds": 30,
+  "fusion_minus_static_tfidf": {
+    "mean": 0.1072,
+    "ci_family": [
+      0.0486,
+      0.175
+    ]
+  },
+  "fusion_minus_fixed_tfidf": {
+    "mean": 0.0132,
+    "ci_family": [
+      0.0021,
+      0.0254
+    ]
+  }
+}
