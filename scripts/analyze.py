@@ -69,7 +69,7 @@ def forward_run(tools, queries, S, MU, seed):
         for ti, t in enumerate(tools):
             tid = t["id"]
             sdyn[ti] = s_dyn_from_logs(vis[tid], p99[tid], tq)
-            dec = sum(math.exp(-max(0.0, (tq - l["timestamp"]) / 3600.0) / 168.0)
+            dec = sum(math.exp(-max(0.0, (tq - l["timestamp"]) / 3600.0) / P.tau_hours)
                       for l in vis[tid])
             ne = float(MU[ti, qi] * dec)
             r = s_total(float(S[ti, qi]), float(sdyn[ti]), ne, T, R, P)
