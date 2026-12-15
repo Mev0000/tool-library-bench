@@ -1,0 +1,556 @@
+{
+  "meta": {
+    "purpose": "复审 §五 P0-1：构造集静态轨在真实工具 schema 上的迁移检查",
+    "seed": 20261204,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "n_bootstrap": 2000,
+    "elapsed_s": 136.1
+  },
+  "source": {
+    "dataset": "liminghao1630/API-Bank (EMNLP 2023)",
+    "hf_revision": "12e8158b7628c168f07e8f31fbbe3445e99f44cf",
+    "hf_mirror": "https://hf-mirror.com/datasets/liminghao1630/API-Bank/resolve/main/",
+    "github": "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/api-bank",
+    "license": "MIT (HF dataset card) / see LICENSE from GitHub repo",
+    "files": {
+      "all_apis.csv": {
+        "bytes": 85542,
+        "sha256": "9341ebe9a9ab396b"
+      },
+      "HF_README.md": {
+        "bytes": 21,
+        "sha256": "3e0e15fa0c5cc816"
+      },
+      "level-1-api.json": {
+        "bytes": 868804,
+        "sha256": "0d3155c549539983"
+      },
+      "level-2-api.json": {
+        "bytes": 228723,
+        "sha256": "c61966448d9d5cf9"
+      }
+    }
+  },
+  "pool": {
+    "n_apis": 101,
+    "n_apis_with_schema_keys": 100,
+    "text_fields": "类名 + 中文 API 名称 + 参数 + 英文 description + input_parameters 键"
+  },
+  "sample_audit": {
+    "level-1-api.json_raw": 399,
+    "duplicate_query_gold": 89,
+    "level-2-api.json_raw": 135,
+    "toolsearcher_excluded": 45,
+    "n_usable": 400
+  },
+  "grouping": {
+    "key": "file（完整对话/任务模板）",
+    "n_groups": 238,
+    "outer_fold_sizes": [
+      87,
+      77,
+      83,
+      71,
+      82
+    ],
+    "rule": "同一对话的多个 API 步骤不跨外层折；内层同样按 file 分组"
+  },
+  "protocol_boundary": [
+    "API-Bank 无逐工具时间戳与执行历史：N_eff=0、omega_dyn=0、T=0，式(4) 退化为 S_stat。",
+    "本实验只检验静态轨迁移性，不验证动态融合、反馈回写或资源机制。",
+    "官方 runtime checker（apis/ + init_database + sentence_transformers/googletrans/selenium）未运行，故不报告执行成功率。",
+    "判分为确定性 gold API 名匹配与真实 schema 参数键兼容核验，非 LLM judge。",
+    "GitHub LICENSE 下载超时；许可依据为 HF 数据卡 license: mit 与数据集 README。"
+  ],
+  "methods": {
+    "tfidf": {
+      "metrics": {
+        "R@1": 0.1475,
+        "R@5": 0.3725,
+        "MRR": 0.25612764724356446,
+        "nDCG@5": 0.2667123738935297
+      },
+      "R@1_cluster_CI95": [
+        0.11395275242861348,
+        0.18204504763731696
+      ],
+      "schema_compatible_top1": 0.0825,
+      "n_files": 238,
+      "inner_choices": [
+        {
+          "fold": 1,
+          "n_test": 87,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 2,
+          "n_test": 77,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 3,
+          "n_test": 83,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 4,
+          "n_test": 71,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 5,
+          "n_test": 82,
+          "config_index": 3,
+          "inner_choice": {
+            "ngram": [
+              1,
+              2
+            ],
+            "sublinear": true
+          }
+        }
+      ]
+    },
+    "bm25": {
+      "metrics": {
+        "R@1": 0.15,
+        "R@5": 0.36,
+        "MRR": 0.2450363967200934,
+        "nDCG@5": 0.25493605288038984
+      },
+      "R@1_cluster_CI95": [
+        0.11604938271604938,
+        0.18482185311315294
+      ],
+      "schema_compatible_top1": 0.075,
+      "n_files": 238,
+      "inner_choices": [
+        {
+          "fold": 1,
+          "n_test": 87,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 2,
+          "n_test": 77,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 3,
+          "n_test": 83,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 4,
+          "n_test": 71,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 5,
+          "n_test": 82,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        }
+      ]
+    },
+    "bge": {
+      "metrics": {
+        "R@1": 0.375,
+        "R@5": 0.5725,
+        "MRR": 0.4625495779057435,
+        "nDCG@5": 0.47591977191730017
+      },
+      "R@1_cluster_CI95": [
+        0.33414590488386986,
+        0.41457749945657035
+      ],
+      "schema_compatible_top1": 0.105,
+      "n_files": 238,
+      "inner_choices": [
+        {
+          "fold": 1,
+          "n_test": 87,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 2,
+          "n_test": 77,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 3,
+          "n_test": 83,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 4,
+          "n_test": 71,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 5,
+          "n_test": 82,
+          "config_index": 0,
+          "inner_choice": {}
+        }
+      ]
+    }
+  },
+  "by_family": {
+    "tfidf": {
+      "metrics": {
+        "R@1": 0.1475,
+        "R@5": 0.3725,
+        "MRR": 0.25612764724356446,
+        "nDCG@5": 0.2667123738935297
+      },
+      "R@1_cluster_CI95": [
+        0.11395275242861348,
+        0.18204504763731696
+      ],
+      "schema_compatible_top1": 0.0825,
+      "n_files": 238,
+      "inner_choices": [
+        {
+          "fold": 1,
+          "n_test": 87,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 2,
+          "n_test": 77,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 3,
+          "n_test": 83,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 4,
+          "n_test": 71,
+          "config_index": 1,
+          "inner_choice": {
+            "ngram": [
+              1,
+              1
+            ],
+            "sublinear": true
+          }
+        },
+        {
+          "fold": 5,
+          "n_test": 82,
+          "config_index": 3,
+          "inner_choice": {
+            "ngram": [
+              1,
+              2
+            ],
+            "sublinear": true
+          }
+        }
+      ]
+    },
+    "bm25": {
+      "metrics": {
+        "R@1": 0.15,
+        "R@5": 0.36,
+        "MRR": 0.2450363967200934,
+        "nDCG@5": 0.25493605288038984
+      },
+      "R@1_cluster_CI95": [
+        0.11604938271604938,
+        0.18482185311315294
+      ],
+      "schema_compatible_top1": 0.075,
+      "n_files": 238,
+      "inner_choices": [
+        {
+          "fold": 1,
+          "n_test": 87,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 2,
+          "n_test": 77,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 3,
+          "n_test": 83,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 4,
+          "n_test": 71,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        },
+        {
+          "fold": 5,
+          "n_test": 82,
+          "config_index": 1,
+          "inner_choice": {
+            "k1": 1.2,
+            "b": 0.75
+          }
+        }
+      ]
+    },
+    "bge": {
+      "metrics": {
+        "R@1": 0.375,
+        "R@5": 0.5725,
+        "MRR": 0.4625495779057435,
+        "nDCG@5": 0.47591977191730017
+      },
+      "R@1_cluster_CI95": [
+        0.33414590488386986,
+        0.41457749945657035
+      ],
+      "schema_compatible_top1": 0.105,
+      "n_files": 238,
+      "inner_choices": [
+        {
+          "fold": 1,
+          "n_test": 87,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 2,
+          "n_test": 77,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 3,
+          "n_test": 83,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 4,
+          "n_test": 71,
+          "config_index": 0,
+          "inner_choice": {}
+        },
+        {
+          "fold": 5,
+          "n_test": 82,
+          "config_index": 0,
+          "inner_choice": {}
+        }
+      ]
+    }
+  },
+  "per_config_full": {
+    "tfidf#0": {
+      "config": {
+        "ngram": [
+          1,
+          1
+        ],
+        "sublinear": false
+      },
+      "metrics": {
+        "R@1": 0.1475,
+        "R@5": 0.3525,
+        "MRR": 0.24620508672303282,
+        "nDCG@5": 0.2519134212590599
+      }
+    },
+    "tfidf#1": {
+      "config": {
+        "ngram": [
+          1,
+          1
+        ],
+        "sublinear": true
+      },
+      "metrics": {
+        "R@1": 0.1575,
+        "R@5": 0.3675,
+        "MRR": 0.26273023562740283,
+        "nDCG@5": 0.27007891691761227
+      }
+    },
+    "tfidf#2": {
+      "config": {
+        "ngram": [
+          1,
+          2
+        ],
+        "sublinear": false
+      },
+      "metrics": {
+        "R@1": 0.15,
+        "R@5": 0.355,
+        "MRR": 0.24926665557456468,
+        "nDCG@5": 0.2552799642831425
+      }
+    },
+    "tfidf#3": {
+      "config": {
+        "ngram": [
+          1,
+          2
+        ],
+        "sublinear": true
+      },
+      "metrics": {
+        "R@1": 0.1525,
+        "R@5": 0.375,
+        "MRR": 0.25587905937854677,
+        "nDCG@5": 0.267279396605636
+      }
+    },
+    "bm25#0": {
+      "config": {
+        "k1": 1.2,
+        "b": 0.5
+      },
+      "metrics": {
+        "R@1": 0.1425,
+        "R@5": 0.3375,
+        "MRR": 0.23609341818724716,
+        "nDCG@5": 0.24047121027845558
+      }
+    },
+    "bm25#1": {
+      "config": {
+        "k1": 1.2,
+        "b": 0.75
+      },
+      "metrics": {
+        "R@1": 0.15,
+        "R@5": 0.36,
+        "MRR": 0.2450363967200934,
+        "nDCG@5": 0.25493605288038984
+      }
+    },
+    "bm25#2": {
+      "config": {
+        "k1": 1.5,
+        "b": 0.5
+      },
+      "metrics": {
+        "R@1": 0.1425,
+        "R@5": 0.335,
+        "MRR": 0.23634783385671698,
+        "nDCG@5": 0.2397869462422829
+      }
+    },
+    "bm25#3": {
+      "config": {
+        "k1": 1.5,
+        "b": 0.75
+      },
+      "metrics": {
+        "R@1": 0.1475,
+        "R@5": 0.36,
+        "MRR": 0.2437510157615288,
+        "nDCG@5": 0.2539675671149408
+      }
+    },
+    "bge#0": {
+      "config": {},
+      "metrics": {
+        "R@1": 0.375,
+        "R@5": 0.5725,
+        "MRR": 0.4625495779057435,
+        "nDCG@5": 0.47591977191730017
+      }
+    }
+  },
+  "note": "本文方法在此外部基准上与纯静态退化版本等价；动态臂不适用，未构造伪历史。"
+}

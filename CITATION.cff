@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use ToolLibrary-Bench v3, please cite the dataset and the accompanying paper."
+message: "If you use ToolLibrary-Bench, please cite the dataset and the accompanying paper."
 type: dataset
-title: "ToolLibrary-Bench v3: A Deterministic Synthetic Benchmark for Tool Candidate Ranking"
-version: 3.0.0
+title: "ToolLibrary-Bench: A Deterministic Synthetic Benchmark for Tool Candidate Ranking"
+version: 1.0.0
 date-released: 2026-12-12
 license: CC-BY-4.0
 url: "https://github.com/Mev0000/tool-library-bench"

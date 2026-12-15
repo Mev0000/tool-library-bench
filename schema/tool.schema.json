@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://example.org/tool-library-bench/v3/tool.schema.json",
-  "title": "ToolLibrary-Bench v3 tool",
+  "$id": "https://example.org/tool-library-bench//tool.schema.json",
+  "title": "ToolLibrary-Bench  tool",
   "type": "object",
   "required": ["id", "name", "domain", "family_id", "family_name", "variant_type", "description",
                "tags", "input_schema", "output_schema", "constraints", "resource", "version",

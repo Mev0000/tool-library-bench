@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://example.org/tool-library-bench/v3/log.schema.json",
-  "title": "ToolLibrary-Bench v3 execution log record",
+  "$id": "https://example.org/tool-library-bench//log.schema.json",
+  "title": "ToolLibrary-Bench  execution log record",
   "type": "object",
   "required": ["timestamp", "success", "latency_ms", "concurrency", "accuracy"],
   "additionalProperties": false,
